@@ -1,5 +1,6 @@
 const SUPABASE_URL = 'https://trqcvqvovhihlurumdes.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_TvTaESl2cPPpbc8JrtxgdQ_rwYtlqih';
+const NOTIFY_EMAIL = 'americanvaassist@gmail.com';
 
 function selectPlan(planName) {
   const planInput = document.getElementById('planInterest');
@@ -11,12 +12,15 @@ function selectPlan(planName) {
 const form = document.getElementById('consultationForm');
 const submitBtn = form.querySelector('button[type="submit"]');
 
-const statusBox = document.createElement('p');
-statusBox.id = 'formStatus';
-statusBox.style.fontSize = '14px';
-statusBox.style.fontWeight = '600';
-statusBox.style.marginTop = '8px';
-form.appendChild(statusBox);
+let statusBox = document.getElementById('formStatus');
+if (!statusBox) {
+  statusBox = document.createElement('p');
+  statusBox.id = 'formStatus';
+  statusBox.style.fontSize = '14px';
+  statusBox.style.fontWeight = '600';
+  statusBox.style.marginTop = '8px';
+  form.appendChild(statusBox);
+}
 
 form.addEventListener('submit', async function (e) {
   e.preventDefault();
@@ -35,7 +39,24 @@ form.addEventListener('submit', async function (e) {
   statusBox.style.color = '#113544';
 
   try {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/consultations`, {
+    const emailPromise = fetch(`https://formsubmit.co/ajax/${NOTIFY_EMAIL}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        _subject: `New Consultation Request - ${payload.practice || payload.name}`,
+        _replyto: payload.email,
+        'Visitor Name': payload.name,
+        'Practice / Clinic': payload.practice || 'Not provided',
+        'Visitor Email': payload.email,
+        'Plan / Support Area': payload.plan || 'Not specified',
+        'Message / Needs': payload.details
+      })
+    });
+
+    const supabasePromise = fetch(`${SUPABASE_URL}/rest/v1/consultations`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -46,14 +67,17 @@ form.addEventListener('submit', async function (e) {
       body: JSON.stringify(payload)
     });
 
-    if (response.ok) {
+    const [emailRes, dbRes] = await Promise.allSettled([emailPromise, supabasePromise]);
+    const emailOk = emailRes.status === 'fulfilled' && emailRes.value.ok;
+    const dbOk = dbRes.status === 'fulfilled' && dbRes.value.ok;
+
+    if (emailOk || dbOk) {
       statusBox.style.color = '#0f766e';
       statusBox.textContent = 'Consultation request received! We will reach out shortly.';
       form.reset();
     } else {
-      const errData = await response.json();
       statusBox.style.color = '#b91c1c';
-      statusBox.textContent = errData.message || 'Could not save request. Please try again.';
+      statusBox.textContent = 'Could not send request. Please email americanvaassist@gmail.com directly.';
     }
   } catch (error) {
     statusBox.style.color = '#b91c1c';
