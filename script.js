@@ -1,4 +1,5 @@
-const API_BASE_URL = '';
+const SUPABASE_URL = 'https://trqcvqvovhihlurumdes.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_TvTaESl2cPPpbc8JrtxgdQ_rwYtlqih';
 
 function selectPlan(planName) {
   const planInput = document.getElementById('planInterest');
@@ -34,25 +35,29 @@ form.addEventListener('submit', async function (e) {
   statusBox.style.color = '#113544';
 
   try {
-    const response = await fetch(`${API_BASE_URL}/api/consultation`, {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/consultations`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+        'Prefer': 'return=minimal'
+      },
       body: JSON.stringify(payload)
     });
 
-    const data = await response.json();
-
-    if (response.ok && data.success) {
+    if (response.ok) {
       statusBox.style.color = '#0f766e';
-      statusBox.textContent = data.message;
+      statusBox.textContent = 'Consultation request received! We will reach out shortly.';
       form.reset();
     } else {
+      const errData = await response.json();
       statusBox.style.color = '#b91c1c';
-      statusBox.textContent = data.message || 'Something went wrong. Please try again.';
+      statusBox.textContent = errData.message || 'Could not save request. Please try again.';
     }
   } catch (error) {
     statusBox.style.color = '#b91c1c';
-    statusBox.textContent = 'Could not reach the server. Please check your connection or email americanvaassist@gmail.com directly.';
+    statusBox.textContent = 'Network error. Please check your connection or email americanvaassist@gmail.com.';
   } finally {
     submitBtn.disabled = false;
     submitBtn.innerHTML = 'Send consultation request &rarr;';
