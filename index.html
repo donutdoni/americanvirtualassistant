@@ -56,44 +56,74 @@
         </p>
       </div>
 
-      <!-- Hero Illustration Card -->
+      <!-- =========================================================
+           Hero Dashboard (right side of the hero)
+           EASY EDITS: change any label or number right here.
+           - Numbers that count up: edit data-count AND the text.
+           - Donut: change --pct (0-100) and the number inside.
+           - Bars: change --h (height, 0%-100%).
+           All numbers are examples and are labeled "Sample".
+           ========================================================= -->
       <div class="hero-visual">
-        <div class="visual-backdrop">
-          <div class="circle-bg-top"></div>
-          <div class="circle-bg-bottom"></div>
+        <div class="hd-board" aria-label="Example AVA workflow dashboard with sample data">
 
-          <!-- Floating Pill Top Left -->
-          <div class="float-card float-top">
-            <span class="emoji-box">📋</span>
-            <span>Organized workflows</span>
+          <!-- Workflow steps -->
+          <div class="hd-card hd-steps">
+            <div class="hd-step"><span>1</span>Intake</div>
+            <div class="hd-step"><span>2</span>Eligibility</div>
+            <div class="hd-step"><span>3</span>Referrals</div>
+            <div class="hd-step"><span>4</span>Scheduling</div>
+            <div class="hd-step"><span>5</span>Follow-up</div>
           </div>
 
-          <!-- Mockup Window -->
-          <div class="dashboard-mockup">
-            <div class="mockup-line short"></div>
-            <div class="mockup-boxes">
-              <div class="m-box blue-tint"></div>
-              <div class="m-box light-tint"></div>
-            </div>
-            <div class="mockup-line full"></div>
-            <div class="mockup-line medium"></div>
-            <div class="mockup-bottom-cards">
-              <div class="m-card-soft"></div>
-              <div class="m-card-blue"></div>
+          <!-- Today's workload -->
+          <div class="hd-card hd-list-card">
+            <div class="hd-head"><h3>Front office workflow</h3><small>Today</small></div>
+            <ul class="hd-list">
+              <li><i></i>Intake forms<b data-count="32">32</b></li>
+              <li><i class="light"></i>Eligibility checks<b data-count="58">58</b></li>
+              <li><i></i>Referrals<b data-count="21">21</b></li>
+              <li><i class="light"></i>Calls &amp; messages<b data-count="114">114</b></li>
+            </ul>
+          </div>
+
+          <!-- Donut -->
+          <div class="hd-card hd-donut-card">
+            <div class="hd-head"><h3>Tasks on time</h3><small>Sample</small></div>
+            <div class="hd-donut" style="--pct: 94">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="hd-donut-track" cx="60" cy="60" r="48" />
+                <circle class="hd-donut-fill" cx="60" cy="60" r="48" pathLength="100" />
+              </svg>
+              <div class="hd-donut-text"><b><span data-count="94">94</span>%</b><small>on time</small></div>
             </div>
           </div>
 
-          <!-- Floating Pill Bottom Right -->
-          <div class="float-card float-bottom">
-            <span class="emoji-box">💬</span>
-            <span>Patient coordination</span>
+          <!-- Bars -->
+          <div class="hd-card hd-bars-card">
+            <div class="hd-head"><h3>Work by service</h3><small>Week</small></div>
+            <div class="hd-bars">
+              <div class="hd-bar"><span style="--h: 62%"></span><small>Intake</small></div>
+              <div class="hd-bar"><span style="--h: 84%"></span><small>Elig.</small></div>
+              <div class="hd-bar"><span style="--h: 70%"></span><small>Sched.</small></div>
+              <div class="hd-bar"><span style="--h: 100%"></span><small>Calls</small></div>
+            </div>
           </div>
 
-          <!-- Person with Laptop Avatar -->
-          <div class="person-laptop">
-            <div class="laptop-lid">
-              <span class="apple-dot"></span>
-            </div>
+          <!-- Handoffs -->
+          <div class="hd-card hd-handoffs">
+            <div class="hd-head"><h3>Patient handoffs</h3><small>Owner view</small></div>
+            <ul class="hd-status">
+              <li>Insurance verified<span class="ok">On track</span></li>
+              <li>Referral sent to specialist<span class="ok">On track</span></li>
+              <li>Reminder calls<span class="soon">Due soon</span></li>
+            </ul>
+          </div>
+
+          <!-- Small highlight cards -->
+          <div class="hd-minis">
+            <div class="hd-card hd-mini"><span class="hd-mini-icon">&#10003;</span><div><small>Eligibility</small><b>Verified before visits</b></div></div>
+            <div class="hd-card hd-mini"><span class="hd-mini-icon">&#9742;</span><div><small>Front desk</small><b>Calls answered</b></div></div>
           </div>
         </div>
       </div>
