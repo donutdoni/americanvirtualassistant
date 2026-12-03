@@ -13,7 +13,11 @@
 
   <!-- Top Announcement Bar -->
   <div class="top-bar">
-    Dedicated virtual healthcare support &bull; Flexible staffing for medical practices
+    <div class="container top-bar-inner">
+      <span class="top-bar-text">Dedicated virtual healthcare support &bull; Flexible staffing for medical practices</span>
+      <!-- Email shown on the right of the top bar -->
+      <a class="top-bar-email" href="mailto:americanvaassist@gmail.com"><img src="images/email-3d.svg" alt="" width="26" height="26" /> americanvaassist@gmail.com</a>
+    </div>
   </div>
 
   <!-- Header / Navigation -->
@@ -27,11 +31,67 @@
         </div>
       </a>
 
-      <nav class="nav-links">
-        <a href="#services">Services</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#why-ava">Why AVA</a>
-        <a href="#contact" class="btn btn-primary btn-sm">Free consultation</a>
+      <!-- =========================================================
+           Main menu
+           EASY EDITS: each menu has its own block below.
+           To add an option, copy one <a class="drop-link"> line and change it.
+           ========================================================= -->
+      <button type="button" class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main">
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <button type="button" class="nav-toggle" aria-expanded="false">About <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="nav-drop ">
+              <a class="drop-link" href="#about"><span class="drop-icon">🏥</span><span><b>Who we are</b><small>Support built around your practice</small></span></a>
+              <a class="drop-link" href="#about"><span class="drop-icon">🤝</span><span><b>How we help your team</b><small>A dependable extension of your staff</small></span></a>
+              <a class="drop-link" href="#included"><span class="drop-icon">✅</span><span><b>What every plan includes</b><small>Dedicated assistant and core services</small></span></a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-toggle" aria-expanded="false">Services <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="nav-drop nav-drop-wide">
+              <a class="drop-link" href="#services"><span class="drop-icon">🧾</span><span><b>Patient intake</b><small>Intake and demographics entry</small></span></a>
+              <a class="drop-link" href="#services"><span class="drop-icon">🛡️</span><span><b>Eligibility verification</b><small>Insurance checks and follow-up</small></span></a>
+              <a class="drop-link" href="#services"><span class="drop-icon">🔄</span><span><b>Referral management</b><small>Incoming and outgoing referrals</small></span></a>
+              <a class="drop-link" href="#services"><span class="drop-icon">📅</span><span><b>Scheduling</b><small>Appointments and confirmations</small></span></a>
+              <a class="drop-link" href="#services"><span class="drop-icon">☎️</span><span><b>Inbound &amp; outbound calls</b><small>Patient calls and messages</small></span></a>
+              <a class="drop-link" href="#services"><span class="drop-icon">📠</span><span><b>Fax, SMS &amp; email</b><small>Organized practice communications</small></span></a>
+              <a class="drop-link" href="#services"><span class="drop-icon">🤝</span><span><b>Patient-provider coordination</b><small>Keep communication moving</small></span></a>
+              <a class="drop-link" href="#services"><span class="drop-icon">🗂️</span><span><b>EMR/EHR documentation</b><small>Record keeping support</small></span></a>
+              <a class="drop-link" href="#services"><span class="drop-icon">📄</span><span><b>Medical notes review</b><small>Documentation review support</small></span></a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-toggle" aria-expanded="false">Pricing <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="nav-drop ">
+              <a class="drop-link" href="#pricing" data-plan="1"><span class="drop-icon">🕗</span><span><b>Half-Shift Plan</b><small>$650/month &middot; 4 hours a day</small></span></a>
+              <a class="drop-link" href="#pricing" data-plan="2"><span class="drop-icon">🌙</span><span><b>Off-Time Coverage</b><small>$500/month &middot; outside office hours</small></span></a>
+              <a class="drop-link" href="#pricing" data-plan="3"><span class="drop-icon">⭐</span><span><b>Full-Time Plan</b><small>$1,200/month &middot; 8 hours a day</small></span></a>
+              <a class="drop-link" href="#included"><span class="drop-icon">✅</span><span><b>What&rsquo;s included</b><small>Everything that comes with every plan</small></span></a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-toggle" aria-expanded="false">Why AVA <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="nav-drop ">
+              <a class="drop-link" href="#why-ava"><span class="drop-icon">⏱️</span><span><b>Save valuable time</b><small>Delegate repeatable admin tasks</small></span></a>
+              <a class="drop-link" href="#why-ava"><span class="drop-icon">💙</span><span><b>Patient satisfaction</b><small>Timely, organized communication</small></span></a>
+              <a class="drop-link" href="#why-ava"><span class="drop-icon">📈</span><span><b>Improve efficiency</b><small>Keep routine workflows moving</small></span></a>
+              <a class="drop-link" href="#why-ava"><span class="drop-icon">🌱</span><span><b>Scale with flexibility</b><small>Coverage that fits your practice</small></span></a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-toggle" aria-expanded="false">Contact <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="nav-drop ">
+              <a class="drop-link" href="mailto:americanvaassist@gmail.com"><span class="drop-icon"><img src="images/email-3d.svg" alt="" width="24" height="24" /></span><span><b>Email us</b><small>americanvaassist@gmail.com</small></span></a>
+              <a class="drop-link" href="https://www.instagram.com/americanvaassist/" target="_blank" rel="noopener"><span class="drop-icon">📷</span><span><b>Instagram</b><small>@americanvaassist</small></span></a>
+              <a class="drop-link" href="#contact"><span class="drop-icon">📅</span><span><b>Book a free consultation</b><small>Tell us about your practice</small></span></a>
+            </div>
+          </li>
+        </ul>
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta">Free consultation</a>
       </nav>
     </div>
   </header>
@@ -138,7 +198,7 @@
   </section>
 
   <!-- Who We Are Section -->
-  <section class="who-we-are">
+  <section id="about" class="who-we-are">
     <div class="container who-grid">
       <div class="dark-feature-card">
         <span class="eyebrow light-blue">WHO WE ARE</span>
@@ -474,5 +534,6 @@
 
   <script src="script.js"></script>
   <script src="savings-calculator.js"></script>
+  <script src="nav.js"></script>
 </body>
 </html>
