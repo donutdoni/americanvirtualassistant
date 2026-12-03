@@ -33,6 +33,7 @@
 
       <nav class="nav-links">
         <a href="#services">Services</a>
+        <a href="#savings">Savings</a>
         <a href="#pricing">Pricing</a>
         <a href="#why-ava">Why AVA</a>
         <a href="#contact" class="btn btn-primary btn-sm">Free consultation</a>
@@ -203,6 +204,70 @@
           <h3>Medical notes review support</h3>
           <p>Documentation review support with reference to applicable Medicare LCD guidelines.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       Savings Calculator Section
+       - Wording below can be edited right here.
+       - Prices and math settings live at the top of savings-calculator.js
+       ========================================================= -->
+  <section id="savings" class="savings-section">
+    <div class="container savings-grid">
+      <div class="savings-intro">
+        <span class="eyebrow light-blue">SEE WHAT YOU SAVE</span>
+        <h2>Full front-office help, without a full front-office payroll.</h2>
+        <p class="savings-lead">Pick the coverage you need and see how a dedicated AVA assistant compares with hiring in-house.</p>
+
+        <div class="savings-facts">
+          <div class="savings-fact"><b>$500</b><span>plans start per month</span></div>
+          <div class="savings-fact"><b>9</b><span>core admin services included</span></div>
+          <div class="savings-fact"><b>1</b><span>dedicated assistant for your team</span></div>
+        </div>
+      </div>
+
+      <div class="savings-card">
+        <span class="savings-badge" id="savingsBadge">Save up to 69%</span>
+        <h3>Your monthly cost</h3>
+        <p class="savings-small">An estimate to start the conversation</p>
+
+        <div class="savings-row">
+          <span class="savings-label">Coverage you need</span>
+          <!-- Plan buttons are created automatically from the settings in savings-calculator.js -->
+          <div class="savings-plans" id="savingsPlans"></div>
+        </div>
+
+        <div class="savings-row">
+          <label class="savings-label" for="savingsWage">
+            In-house hourly wage + benefits <b id="savingsWageValue">$22/hr</b>
+          </label>
+          <input id="savingsWage" class="savings-range" type="range" />
+        </div>
+
+        <div class="savings-compare">
+          <div class="savings-bar in-house">
+            <span>In-house</span>
+            <div class="savings-track"><div class="savings-fill" id="savingsInHouseBar"></div></div>
+            <em id="savingsInHouseCost">$0</em>
+          </div>
+          <div class="savings-bar with-ava">
+            <span>With AVA</span>
+            <div class="savings-track"><div class="savings-fill" id="savingsAvaBar"></div></div>
+            <em id="savingsAvaCost">$0</em>
+          </div>
+        </div>
+
+        <div class="savings-result">
+          <div>
+            <span>Estimated monthly savings</span>
+            <small>That&rsquo;s about <b id="savingsYearly">$0</b> a year</small>
+          </div>
+          <b id="savingsMonthly">$0</b>
+        </div>
+
+        <a href="#contact" class="btn btn-primary full-width" id="savingsCta">Claim these savings &rarr; free consultation</a>
+        <p class="savings-note" id="savingsNote"></p>
       </div>
     </div>
   </section>
@@ -387,5 +452,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="savings-calculator.js"></script>
 </body>
 </html>

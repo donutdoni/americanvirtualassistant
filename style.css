@@ -822,3 +822,333 @@ body {
     padding: 32px 24px;
   }
 }
+
+/* =============================================================
+   Savings Calculator Section (index.html #savings)
+   Colors come from the :root variables at the top of this file.
+   ============================================================= */
+.savings-section {
+  background-color: var(--dark-teal);
+  color: var(--white);
+  padding: 96px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* soft blue glow in the corners */
+.savings-section::before,
+.savings-section::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.savings-section::before {
+  width: 640px;
+  height: 640px;
+  right: -180px;
+  top: -220px;
+  background: radial-gradient(circle, rgba(29, 150, 200, 0.38), transparent 65%);
+}
+
+.savings-section::after {
+  width: 420px;
+  height: 420px;
+  left: -160px;
+  bottom: -200px;
+  background: radial-gradient(circle, rgba(76, 194, 241, 0.18), transparent 65%);
+}
+
+.savings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 56px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.savings-intro h2 {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+}
+
+.savings-lead {
+  color: #b9d3de;
+  font-size: 17px;
+  margin-bottom: 30px;
+}
+
+.savings-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.savings-fact {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.03);
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.savings-fact b {
+  display: block;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #4cc2f1;
+}
+
+.savings-fact span {
+  font-size: 13px;
+  color: #b9d3de;
+}
+
+/* white calculator card */
+.savings-card {
+  position: relative;
+  background-color: var(--white);
+  color: var(--text-main);
+  border-radius: 28px;
+  padding: 34px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+.savings-badge {
+  position: absolute;
+  top: -16px;
+  right: 28px;
+  background-color: #4cc2f1;
+  color: var(--darker-teal);
+  font-size: 13px;
+  font-weight: 800;
+  padding: 8px 16px;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(76, 194, 241, 0.4);
+  transform: rotate(3deg);
+}
+
+.savings-card h3 {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.savings-small {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.savings-row {
+  margin-top: 24px;
+}
+
+.savings-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.savings-label b {
+  color: var(--accent-blue);
+}
+
+.savings-plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.savings-plans button {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 11px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  background-color: var(--white);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.savings-plans button:hover {
+  border-color: var(--accent-blue);
+}
+
+.savings-plans button.is-active {
+  background-color: var(--dark-teal);
+  border-color: var(--dark-teal);
+  color: var(--white);
+}
+
+/* wage slider */
+.savings-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-blue) var(--fill, 30%), #e2ecf1 var(--fill, 30%));
+  cursor: pointer;
+}
+
+.savings-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 4px solid var(--accent-blue);
+  box-shadow: 0 2px 8px rgba(17, 53, 68, 0.25);
+}
+
+.savings-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 4px solid var(--accent-blue);
+}
+
+.savings-compare {
+  display: grid;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.savings-bar {
+  display: grid;
+  grid-template-columns: 90px 1fr 80px;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.savings-bar em {
+  font-style: normal;
+  text-align: right;
+}
+
+.savings-track {
+  height: 34px;
+  background-color: #f1f5f7;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.savings-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+.savings-bar.in-house .savings-fill {
+  background-color: #c9d6dc;
+}
+
+.savings-bar.with-ava .savings-fill {
+  background: linear-gradient(90deg, var(--dark-teal), var(--accent-blue));
+}
+
+.savings-result {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 18px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background-color: #e8f6ec;
+  color: #1f7a52;
+  font-weight: 700;
+}
+
+.savings-result small {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.savings-result > b {
+  font-size: 30px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.savings-note {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .savings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .savings-section {
+    padding: 72px 0;
+  }
+
+  .savings-intro h2 {
+    font-size: 30px;
+  }
+
+  .savings-facts {
+    gap: 8px;
+  }
+
+  .savings-fact {
+    padding: 14px 12px;
+  }
+
+  .savings-fact b {
+    font-size: 22px;
+  }
+
+  .savings-fact span {
+    font-size: 12px;
+    line-height: 1.35;
+    display: block;
+  }
+
+  .savings-result {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #savingsCta {
+    text-align: center;
+    font-size: 15px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .savings-card {
+    padding: 26px 20px;
+  }
+
+  .savings-plans {
+    grid-template-columns: 1fr;
+  }
+
+  .savings-bar {
+    grid-template-columns: 70px 1fr 64px;
+    font-size: 13px;
+  }
+
+  .savings-result > b {
+    font-size: 24px;
+  }
+}
