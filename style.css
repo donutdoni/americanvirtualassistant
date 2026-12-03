@@ -67,15 +67,11 @@ body {
   text-decoration: none;
 }
 
-.brand-icon {
-  width: 40px;
-  height: 40px;
-  background-color: var(--dark-teal);
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(17, 53, 68, 0.15);
+/* Heart + stethoscope logo (file: images/ava-logo.png) */
+.brand-logo {
+  height: 50px;
+  width: auto;
+  display: block;
 }
 
 .brand-text {
@@ -810,6 +806,24 @@ body {
     display: none;
   }
 
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-logo {
+    height: 38px;
+  }
+
+  .brand-subtitle,
+  .nav-links .btn {
+    white-space: nowrap;
+  }
+
+  .brand-subtitle {
+    font-size: 9px;
+    letter-spacing: 0.8px;
+  }
+
   .services-grid,
   .pricing-grid,
   .why-grid,
@@ -824,7 +838,7 @@ body {
 }
 
 /* =============================================================
-   Savings Calculator Section (index.html #savings)
+   Pricing + Savings Calculator Section (index.html #pricing)
    Colors come from the :root variables at the top of this file.
    ============================================================= */
 .savings-section {
@@ -835,102 +849,158 @@ body {
   overflow: hidden;
 }
 
-/* soft blue glow in the corners */
-.savings-section::before,
-.savings-section::after {
+/* soft blue glow in the corner */
+.savings-section::before {
   content: "";
   position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.savings-section::before {
   width: 640px;
   height: 640px;
   right: -180px;
   top: -220px;
+  border-radius: 50%;
   background: radial-gradient(circle, rgba(29, 150, 200, 0.38), transparent 65%);
+  pointer-events: none;
 }
 
-.savings-section::after {
-  width: 420px;
-  height: 420px;
-  left: -160px;
-  bottom: -200px;
-  background: radial-gradient(circle, rgba(76, 194, 241, 0.18), transparent 65%);
-}
-
-.savings-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 56px;
-  align-items: center;
+.savings-section .container {
   position: relative;
   z-index: 1;
 }
 
-.savings-intro h2 {
+.savings-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 48px;
+}
+
+.savings-header h2 {
   font-size: 42px;
   font-weight: 800;
   line-height: 1.12;
   letter-spacing: -1px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .savings-lead {
   color: #b9d3de;
   font-size: 17px;
-  margin-bottom: 30px;
 }
 
-.savings-facts {
+.savings-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* --- Plan cards (left) --- */
+.plan-list {
+  display: grid;
   gap: 14px;
 }
 
-.savings-fact {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background-color: rgba(255, 255, 255, 0.03);
-  border-radius: 18px;
-  padding: 18px;
+.plan-card {
+  position: relative;
+  padding: 22px 24px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: background-color 0.25s, border-color 0.25s, transform 0.25s;
 }
 
-.savings-fact b {
-  display: block;
-  font-size: 28px;
+.plan-card:hover {
+  border-color: rgba(76, 194, 241, 0.6);
+  transform: translateY(-2px);
+}
+
+.plan-card.is-active {
+  background-color: var(--white);
+  border-color: var(--white);
+  color: var(--text-main);
+  box-shadow: 0 0 0 3px #4cc2f1, 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.plan-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.plan-card h3 {
+  font-size: 19px;
   font-weight: 800;
-  line-height: 1.1;
-  color: #4cc2f1;
 }
 
-.savings-fact span {
+.plan-card .plan-hours {
   font-size: 13px;
+  color: #9fc3d2;
+}
+
+.plan-card.is-active .plan-hours {
+  color: var(--text-muted);
+}
+
+.plan-price {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.plan-price span {
+  font-size: 13px;
+  font-weight: 600;
+  margin-left: 3px;
+  opacity: 0.7;
+}
+
+.plan-card p {
+  margin-top: 10px;
+  font-size: 14px;
   color: #b9d3de;
 }
 
-/* white calculator card */
+.plan-card.is-active p {
+  color: var(--text-muted);
+}
+
+.plan-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #4cc2f1;
+  text-decoration: none;
+}
+
+.plan-card.is-active .plan-link {
+  color: var(--accent-blue);
+}
+
+.plan-badge {
+  position: absolute;
+  top: -11px;
+  left: 24px;
+  background-color: #4cc2f1;
+  color: var(--darker-teal);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* --- Calculator card (right) --- */
 .savings-card {
-  position: relative;
   background-color: var(--white);
   color: var(--text-main);
   border-radius: 28px;
-  padding: 34px;
+  padding: 32px;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
-}
-
-.savings-badge {
-  position: absolute;
-  top: -16px;
-  right: 28px;
-  background-color: #4cc2f1;
-  color: var(--darker-teal);
-  font-size: 13px;
-  font-weight: 800;
-  padding: 8px 16px;
-  border-radius: 999px;
-  box-shadow: 0 10px 24px rgba(76, 194, 241, 0.4);
-  transform: rotate(3deg);
+  position: sticky;
+  top: 100px;
 }
 
 .savings-card h3 {
@@ -938,13 +1008,12 @@ body {
   font-weight: 800;
 }
 
-.savings-small {
-  font-size: 13px;
-  color: var(--text-muted);
+.savings-card h3 span {
+  color: var(--accent-blue);
 }
 
 .savings-row {
-  margin-top: 24px;
+  margin-top: 22px;
 }
 
 .savings-label {
@@ -952,40 +1021,11 @@ body {
   justify-content: space-between;
   font-size: 14px;
   font-weight: 700;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .savings-label b {
   color: var(--accent-blue);
-}
-
-.savings-plans {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.savings-plans button {
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 11px 8px;
-  border-radius: 12px;
-  border: 1px solid var(--border-light);
-  background-color: var(--white);
-  color: var(--text-main);
-  cursor: pointer;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
-}
-
-.savings-plans button:hover {
-  border-color: var(--accent-blue);
-}
-
-.savings-plans button.is-active {
-  background-color: var(--dark-teal);
-  border-color: var(--dark-teal);
-  color: var(--white);
 }
 
 /* wage slider */
@@ -1025,7 +1065,7 @@ body {
 
 .savings-bar {
   display: grid;
-  grid-template-columns: 90px 1fr 80px;
+  grid-template-columns: 80px 1fr 72px;
   align-items: center;
   gap: 12px;
   font-size: 14px;
@@ -1038,7 +1078,7 @@ body {
 }
 
 .savings-track {
-  height: 34px;
+  height: 30px;
   background-color: #f1f5f7;
   border-radius: 10px;
   overflow: hidden;
@@ -1090,9 +1130,18 @@ body {
   text-align: center;
 }
 
+/* "Included in every plan" now sits right under the pricing section */
+#included {
+  padding-top: 64px;
+}
+
 @media (max-width: 960px) {
   .savings-grid {
     grid-template-columns: 1fr;
+  }
+
+  .savings-card {
+    position: static;
   }
 }
 
@@ -1101,46 +1150,20 @@ body {
     padding: 72px 0;
   }
 
-  .savings-intro h2 {
+  .savings-header h2 {
     font-size: 30px;
   }
 
-  .savings-facts {
-    gap: 8px;
+  .plan-card {
+    padding: 20px;
   }
 
-  .savings-fact {
-    padding: 14px 12px;
-  }
-
-  .savings-fact b {
-    font-size: 22px;
-  }
-
-  .savings-fact span {
-    font-size: 12px;
-    line-height: 1.35;
-    display: block;
-  }
-
-  .savings-result {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  #savingsCta {
-    text-align: center;
-    font-size: 15px;
-    padding-left: 16px;
-    padding-right: 16px;
+  .plan-price {
+    font-size: 24px;
   }
 
   .savings-card {
     padding: 26px 20px;
-  }
-
-  .savings-plans {
-    grid-template-columns: 1fr;
   }
 
   .savings-bar {
@@ -1148,7 +1171,12 @@ body {
     font-size: 13px;
   }
 
+  .savings-result {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .savings-result > b {
-    font-size: 24px;
+    font-size: 26px;
   }
 }

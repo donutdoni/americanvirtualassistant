@@ -20,11 +20,7 @@
   <header class="navbar">
     <div class="container nav-container">
       <a href="#" class="brand">
-        <div class="brand-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M12 5V19M5 12H19" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
-          </svg>
-        </div>
+        <img class="brand-logo" src="images/ava-logo.png" alt="American Virtual Assistant logo" />
         <div class="brand-text">
           <span class="brand-title">AMERICAN</span>
           <span class="brand-subtitle">VIRTUAL ASSISTANT</span>
@@ -33,7 +29,6 @@
 
       <nav class="nav-links">
         <a href="#services">Services</a>
-        <a href="#savings">Savings</a>
         <a href="#pricing">Pricing</a>
         <a href="#why-ava">Why AVA</a>
         <a href="#contact" class="btn btn-primary btn-sm">Free consultation</a>
@@ -209,108 +204,104 @@
   </section>
 
   <!-- =========================================================
-       Savings Calculator Section
-       - Wording below can be edited right here.
-       - Prices and math settings live at the top of savings-calculator.js
+       Pricing + Savings Calculator Section
+       EASY EDITS:
+       - Plan name, hours, price and description: edit the plan cards below.
+         The calculator reads each card's data-price and data-hours, so
+         change the price in BOTH the text and data-price.
+       - Wage slider and small print: top of savings-calculator.js
        ========================================================= -->
-  <section id="savings" class="savings-section">
-    <div class="container savings-grid">
-      <div class="savings-intro">
-        <span class="eyebrow light-blue">SEE WHAT YOU SAVE</span>
-        <h2>Full front-office help, without a full front-office payroll.</h2>
-        <p class="savings-lead">Pick the coverage you need and see how a dedicated AVA assistant compares with hiring in-house.</p>
-
-        <div class="savings-facts">
-          <div class="savings-fact"><b>$500</b><span>plans start per month</span></div>
-          <div class="savings-fact"><b>9</b><span>core admin services included</span></div>
-          <div class="savings-fact"><b>1</b><span>dedicated assistant for your team</span></div>
-        </div>
+  <section id="pricing" class="savings-section">
+    <div class="container">
+      <div class="savings-header">
+        <span class="eyebrow light-blue">FLEXIBLE STAFFING PLANS</span>
+        <h2>Choose your coverage. See what you save.</h2>
+        <p class="savings-lead">Pick a plan to compare it with hiring someone in-house.</p>
       </div>
 
-      <div class="savings-card">
-        <span class="savings-badge" id="savingsBadge">Save up to 69%</span>
-        <h3>Your monthly cost</h3>
-        <p class="savings-small">An estimate to start the conversation</p>
-
-        <div class="savings-row">
-          <span class="savings-label">Coverage you need</span>
-          <!-- Plan buttons are created automatically from the settings in savings-calculator.js -->
-          <div class="savings-plans" id="savingsPlans"></div>
-        </div>
-
-        <div class="savings-row">
-          <label class="savings-label" for="savingsWage">
-            In-house hourly wage + benefits <b id="savingsWageValue">$22/hr</b>
-          </label>
-          <input id="savingsWage" class="savings-range" type="range" />
-        </div>
-
-        <div class="savings-compare">
-          <div class="savings-bar in-house">
-            <span>In-house</span>
-            <div class="savings-track"><div class="savings-fill" id="savingsInHouseBar"></div></div>
-            <em id="savingsInHouseCost">$0</em>
+      <div class="savings-grid">
+        <!-- Plan cards: click one to update the calculator -->
+        <div class="plan-list" id="planList">
+          <div class="plan-card" data-price="650" data-hours="4" data-form-label="Half-Shift Plan ($650/mo)">
+            <div class="plan-top">
+              <div>
+                <h3>Half-Shift Plan</h3>
+                <span class="plan-hours">4 hours per day</span>
+              </div>
+              <div class="plan-price">$650<span>/month</span></div>
+            </div>
+            <p>For small clinics and practices with a lighter administrative workload.</p>
+            <a href="#contact" class="plan-link">Discuss this plan &rarr;</a>
           </div>
-          <div class="savings-bar with-ava">
-            <span>With AVA</span>
-            <div class="savings-track"><div class="savings-fill" id="savingsAvaBar"></div></div>
-            <em id="savingsAvaCost">$0</em>
+
+          <div class="plan-card" data-price="500" data-hours="3" data-form-label="Off-Time Coverage ($500/mo)">
+            <div class="plan-top">
+              <div>
+                <h3>Off-Time Coverage</h3>
+                <span class="plan-hours">Outside regular practice hours</span>
+              </div>
+              <div class="plan-price">$500<span>/month</span></div>
+            </div>
+            <p>For practices that need virtual assistant support beyond their regular working hours.</p>
+            <a href="#contact" class="plan-link">Discuss this plan &rarr;</a>
+          </div>
+
+          <div class="plan-card is-active" data-price="1200" data-hours="8" data-form-label="Full-Time Plan ($1,200/mo)">
+            <span class="plan-badge">MOST COVERAGE</span>
+            <div class="plan-top">
+              <div>
+                <h3>Full-Time Plan</h3>
+                <span class="plan-hours">8 hours per day</span>
+              </div>
+              <div class="plan-price">$1,200<span>/month</span></div>
+            </div>
+            <p>For busy practices that need more consistent day-to-day support.</p>
+            <a href="#contact" class="plan-link">Discuss this plan &rarr;</a>
           </div>
         </div>
 
-        <div class="savings-result">
-          <div>
-            <span>Estimated monthly savings</span>
-            <small>That&rsquo;s about <b id="savingsYearly">$0</b> a year</small>
-          </div>
-          <b id="savingsMonthly">$0</b>
-        </div>
+        <!-- Calculator card -->
+        <div class="savings-card">
+          <h3>Your savings with <span id="savingsPlanName">Full-Time Plan</span></h3>
 
-        <a href="#contact" class="btn btn-primary full-width" id="savingsCta">Claim these savings &rarr; free consultation</a>
-        <p class="savings-note" id="savingsNote"></p>
+          <div class="savings-row">
+            <label class="savings-label" for="savingsWage">
+              In-house hourly wage + benefits <b id="savingsWageValue">$22/hr</b>
+            </label>
+            <input id="savingsWage" class="savings-range" type="range" />
+          </div>
+
+          <div class="savings-compare">
+            <div class="savings-bar in-house">
+              <span>In-house</span>
+              <div class="savings-track"><div class="savings-fill" id="savingsInHouseBar"></div></div>
+              <em id="savingsInHouseCost">$0</em>
+            </div>
+            <div class="savings-bar with-ava">
+              <span>With AVA</span>
+              <div class="savings-track"><div class="savings-fill" id="savingsAvaBar"></div></div>
+              <em id="savingsAvaCost">$0</em>
+            </div>
+          </div>
+
+          <div class="savings-result">
+            <div>
+              <span>Estimated monthly savings</span>
+              <small>About <b id="savingsYearly">$0</b> a year</small>
+            </div>
+            <b id="savingsMonthly">$0</b>
+          </div>
+
+          <a href="#contact" class="btn btn-primary full-width" id="savingsCta">Book a free consultation</a>
+          <p class="savings-note" id="savingsNote"></p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Pricing Section -->
-  <section id="pricing" class="pricing-section">
+  <!-- Included In Every Plan Section -->
+  <section id="included" class="pricing-section">
     <div class="container">
-      <div class="section-header center">
-        <span class="eyebrow">FLEXIBLE STAFFING PLANS</span>
-        <h2>Choose the coverage your practice needs.</h2>
-        <p class="section-sub">Affordable, scalable support for lighter administrative workloads or busy practices.</p>
-      </div>
-
-      <div class="pricing-grid">
-        <!-- Half-Shift Plan -->
-        <div class="price-card">
-          <h3>Half-Shift Plan</h3>
-          <span class="plan-hours">4 hours per day</span>
-          <div class="price-amount">$650 <span>/ month</span></div>
-          <p class="plan-desc">For small clinics and practices with a lighter administrative workload.</p>
-          <a href="#contact" class="btn btn-outline full-width" onclick="selectPlan('Half-Shift Plan ($650/mo)')">Discuss this plan</a>
-        </div>
-
-        <!-- Off-Time Coverage -->
-        <div class="price-card">
-          <h3>Off-Time Coverage</h3>
-          <span class="plan-hours">Support outside regular practice hours</span>
-          <div class="price-amount">$500 <span>/ month</span></div>
-          <p class="plan-desc">For practices that need virtual assistant support beyond their regular working hours.</p>
-          <a href="#contact" class="btn btn-outline full-width" onclick="selectPlan('Off-Time Coverage ($500/mo)')">Discuss this plan</a>
-        </div>
-
-        <!-- Full-Time Plan -->
-        <div class="price-card featured">
-          <span class="popular-badge">MOST COVERAGE</span>
-          <h3>Full-Time Plan</h3>
-          <span class="plan-hours">8 hours per day</span>
-          <div class="price-amount">$1,200 <span>/ month</span></div>
-          <p class="plan-desc">For busy practices that need more consistent day-to-day support.</p>
-          <a href="#contact" class="btn btn-primary full-width" onclick="selectPlan('Full-Time Plan ($1,200/mo)')">Discuss this plan</a>
-        </div>
-      </div>
-
       <!-- Included in every plan box -->
       <div class="included-box">
         <h4>Included in every plan</h4>

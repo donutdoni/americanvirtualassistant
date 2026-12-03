@@ -1,23 +1,14 @@
 /* =============================================================
-   AVA Savings Calculator
+   AVA Pricing + Savings Calculator
    -------------------------------------------------------------
-   EASY EDITS: change the numbers in SETTINGS below.
+   EASY EDITS:
+   - Plan prices, names and hours: edit the plan cards in index.html
+     (search for "Pricing + Savings Calculator Section").
+   - Slider and small print: change the numbers in SETTINGS below.
    You do not need to touch anything under "How it works".
    ============================================================= */
 
 const SETTINGS = {
-  // Your plans. Change a name or price here and the calculator updates itself.
-  //   name          -> text on the button
-  //   price         -> your monthly price in dollars
-  //   hoursPerDay   -> hours an in-house hire would need to cover the same work
-  //   formLabel     -> what gets filled into the "plan" box of the contact form
-  //   startSelected -> true for the plan that is picked when the page opens
-  plans: [
-    { name: 'Off-time',         price: 500,  hoursPerDay: 3, formLabel: 'Off-Time Coverage ($500/mo)' },
-    { name: 'Half-shift · 4h',  price: 650,  hoursPerDay: 4, formLabel: 'Half-Shift Plan ($650/mo)' },
-    { name: 'Full-time · 8h',   price: 1200, hoursPerDay: 8, formLabel: 'Full-Time Plan ($1,200/mo)', startSelected: true }
-  ],
-
   // In-house wage slider (dollars per hour, including benefits)
   wageMin: 15,
   wageMax: 40,
@@ -36,28 +27,42 @@ const SETTINGS = {
    ============================================================= */
 (function () {
   const el = (id) => document.getElementById(id);
-  const plansBox = el('savingsPlans');
-  if (!plansBox) return; // calculator not on this page
+  const planList = el('planList');
+  if (!planList) return; // section not on this page
 
+  const cards = Array.from(planList.querySelectorAll('.plan-card'));
   const wage = el('savingsWage');
   const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
-  let current = SETTINGS.plans.find((p) => p.startSelected) || SETTINGS.plans[0];
+  let current = planList.querySelector('.plan-card.is-active') || cards[0];
   let shownSavings = 0;
 
-  // Build the plan buttons from SETTINGS
-  SETTINGS.plans.forEach((plan) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = plan.name;
-    btn.className = plan === current ? 'is-active' : '';
-    btn.addEventListener('click', () => {
-      current = plan;
-      plansBox.querySelectorAll('button').forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
+  // Read a plan's details from its card in index.html
+  function planInfo(card) {
+    return {
+      name: card.querySelector('h3').textContent.trim(),
+      price: Number(card.dataset.price),
+      hours: Number(card.dataset.hours),
+      formLabel: card.dataset.formLabel
+    };
+  }
+
+  // Fill the contact form's "plan" box (selectPlan lives in script.js)
+  function fillForm(card) {
+    if (typeof selectPlan === 'function') selectPlan(planInfo(card).formLabel);
+  }
+
+  // Clicking a plan card selects it; its "Discuss" link also fills the form
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      cards.forEach((c) => c.classList.remove('is-active'));
+      card.classList.add('is-active');
+      current = card;
       update();
     });
-    plansBox.appendChild(btn);
+    card.querySelector('.plan-link').addEventListener('click', () => fillForm(card));
   });
+
+  el('savingsCta').addEventListener('click', () => fillForm(current));
 
   wage.min = SETTINGS.wageMin;
   wage.max = SETTINGS.wageMax;
@@ -65,31 +70,20 @@ const SETTINGS = {
   wage.addEventListener('input', update);
   el('savingsNote').textContent = SETTINGS.note;
 
-  // "Save up to X%" badge, using the plan with the biggest saving at the starting wage
-  const bestPercent = Math.max(...SETTINGS.plans.map((p) => {
-    const inHouse = SETTINGS.wageStart * p.hoursPerDay * SETTINGS.workDaysPerMonth;
-    return inHouse > 0 ? (1 - p.price / inHouse) * 100 : 0;
-  }));
-  el('savingsBadge').textContent = bestPercent > 0 ? 'Save up to ' + Math.round(bestPercent) + '%' : 'Flexible plans';
-
-  // The contact button fills in the chosen plan on the form
-  el('savingsCta').addEventListener('click', () => {
-    if (typeof selectPlan === 'function') selectPlan(current.formLabel);
-  });
-
   function update() {
+    const plan = planInfo(current);
     const hourly = Number(wage.value);
-    const inHouse = hourly * current.hoursPerDay * SETTINGS.workDaysPerMonth;
-    const ava = current.price;
-    const biggest = Math.max(inHouse, ava);
-    const savings = Math.max(0, inHouse - ava);
+    const inHouse = hourly * plan.hours * SETTINGS.workDaysPerMonth;
+    const biggest = Math.max(inHouse, plan.price);
+    const savings = Math.max(0, inHouse - plan.price);
 
+    el('savingsPlanName').textContent = plan.name;
     el('savingsWageValue').textContent = money(hourly) + '/hr';
     wage.style.setProperty('--fill', ((hourly - SETTINGS.wageMin) / (SETTINGS.wageMax - SETTINGS.wageMin)) * 100 + '%');
     el('savingsInHouseBar').style.width = (inHouse / biggest) * 100 + '%';
-    el('savingsAvaBar').style.width = (ava / biggest) * 100 + '%';
+    el('savingsAvaBar').style.width = (plan.price / biggest) * 100 + '%';
     el('savingsInHouseCost').textContent = money(inHouse);
-    el('savingsAvaCost').textContent = money(ava);
+    el('savingsAvaCost').textContent = money(plan.price);
     el('savingsYearly').textContent = money(savings * 12);
     countTo(savings);
   }
