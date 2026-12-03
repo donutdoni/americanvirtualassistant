@@ -48,7 +48,7 @@ const SETTINGS = {
     if (typeof selectPlan === 'function') selectPlan(planInfo(card).formLabel);
   }
 
-  // Clicking a plan card selects it; its "Discuss" link also fills the form
+  // Clicking a plan card selects it (its "View plan details" link opens the pop-up)
   cards.forEach((card) => {
     card.addEventListener('click', () => {
       cards.forEach((c) => c.classList.remove('is-active'));
@@ -56,7 +56,6 @@ const SETTINGS = {
       current = card;
       update();
     });
-    card.querySelector('.plan-link').addEventListener('click', () => fillForm(card));
   });
 
   el('savingsCta').addEventListener('click', () => fillForm(current));

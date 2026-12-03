@@ -1728,3 +1728,446 @@ body {
   }
 }
 
+
+/* =============================================================
+   Courses Section + details pop-up (index.html #courses, courses.js)
+   ============================================================= */
+.courses-section {
+  padding: 96px 0;
+  background: linear-gradient(180deg, var(--ice-bg) 0%, var(--cream-bg) 100%);
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.course-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  font: inherit;
+  color: var(--text-main);
+  background-color: var(--white);
+  border: 1px solid rgba(17, 53, 68, 0.07);
+  border-radius: 24px;
+  padding: 26px 22px 22px;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(17, 53, 68, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* colored glow that appears on hover */
+.course-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--accent-blue), #4cc2f1, #e2503f);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(29, 150, 200, 0.35);
+  box-shadow: 0 24px 50px rgba(17, 53, 68, 0.12);
+}
+
+.course-card:hover::before {
+  transform: scaleX(1);
+}
+
+.course-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  background: linear-gradient(145deg, #e6f4fa, #cfe9f5);
+  margin-bottom: 18px;
+  transition: transform 0.3s ease;
+}
+
+.course-card:hover .course-icon {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.course-card h3 {
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.course-card p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.course-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.course-chips span {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--ice-bg);
+  color: var(--text-muted);
+}
+
+.course-foot {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+  font-size: 13px;
+}
+
+.course-more {
+  color: var(--accent-blue);
+  font-weight: 800;
+  white-space: nowrap;
+  transition: transform 0.25s ease;
+}
+
+.course-card:hover .course-more {
+  transform: translateX(4px);
+}
+
+/* ---- pop-up ---- */
+body.modal-open {
+  overflow: hidden;
+}
+
+.course-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.course-modal.is-open {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.cm-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(13, 42, 54, 0.55);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.course-modal.is-open .cm-backdrop {
+  opacity: 1;
+}
+
+.cm-panel {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  background-color: var(--white);
+  border-radius: 28px;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(40px) scale(0.96);
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.course-modal.is-open .cm-panel {
+  opacity: 1;
+  transform: none;
+}
+
+.cm-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: var(--white);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.cm-close:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.cm-hero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 32px 36px;
+  background: linear-gradient(135deg, var(--dark-teal), #1a5b74);
+  color: var(--white);
+  border-radius: 28px 28px 0 0;
+}
+
+.cm-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.cm-title {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.cm-tagline {
+  color: #b9d3de;
+}
+
+.cm-body {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 28px;
+  padding: 28px 36px 36px;
+}
+
+.cm-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.cm-facts span {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: var(--ice-bg);
+}
+
+.cm-overview,
+.cm-for {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.cm-details h4 {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 20px 0 10px;
+}
+
+.cm-learn {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.cm-learn li {
+  position: relative;
+  padding-left: 30px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cm-learn li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  background-color: #dff3fb;
+  color: var(--accent-blue);
+}
+
+.cm-contact {
+  align-self: start;
+  background-color: var(--cream-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 22px;
+  padding: 22px;
+}
+
+.cm-price-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cm-price {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.cm-mail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background-color: var(--white);
+  border: 1px solid var(--border-light);
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 14px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.cm-mail:hover {
+  border-color: var(--accent-blue);
+  transform: translateY(-2px);
+}
+
+.cm-mail small {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.cm-form {
+  display: grid;
+  gap: 10px;
+}
+
+.cm-form input,
+.cm-form textarea {
+  font: inherit;
+  font-size: 14px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  background-color: var(--white);
+  color: var(--text-main);
+  resize: vertical;
+}
+
+.cm-form input:focus,
+.cm-form textarea:focus {
+  outline: 2px solid rgba(29, 150, 200, 0.4);
+  border-color: var(--accent-blue);
+}
+
+@media (max-width: 1100px) {
+  .course-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .cm-body {
+    grid-template-columns: 1fr;
+    padding: 22px;
+  }
+
+  .cm-hero {
+    padding: 26px 22px;
+  }
+
+  .cm-title {
+    font-size: 22px;
+  }
+
+  .course-modal {
+    padding: 12px;
+    align-items: flex-end;
+  }
+
+  .cm-panel {
+    max-height: calc(100vh - 24px);
+  }
+}
+
+@media (max-width: 640px) {
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* "Learn more" hint on clickable service and reason cards */
+.service-card[data-detail],
+.why-card[data-detail] {
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.service-card[data-detail]:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 46px rgba(17, 53, 68, 0.1);
+}
+
+.why-card[data-detail]:hover {
+  transform: translateY(-5px);
+  border-color: rgba(76, 194, 241, 0.5);
+}
+
+.card-more {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--accent-blue);
+  transition: transform 0.25s ease;
+}
+
+.card-more.light {
+  color: #4cc2f1;
+}
+
+.service-card:hover .card-more,
+.why-card:hover .card-more {
+  transform: translateX(4px);
+}
+
+/* main button inside the pop-up */
+.cm-cta {
+  margin-bottom: 12px;
+}

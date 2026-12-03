@@ -15,6 +15,7 @@ const STOPS = [
   { section: '#services',  x: '-6vw',  y: '40vh', size: 1.25, turn: -6,  fade: 0.07 },
   { section: '#pricing',   x: '80vw',  y: '6vh',  size: 0.7,  turn: 16,  fade: 0.16 },
   { section: '#included',  x: '2vw',   y: '14vh', size: 0.7,  turn: -10, fade: 0.10 },
+  { section: '#courses',   x: '-14vw', y: '72vh', size: 0.8,  turn: -8,  fade: 0.07 },
   { section: '#why-ava',   x: '82vw',  y: '58vh', size: 0.85, turn: 8,   fade: 0.14 },
   { section: '#contact',   x: '40vw',  y: '58vh', size: 0.75, turn: 0,   fade: 0.10 }
 ];
