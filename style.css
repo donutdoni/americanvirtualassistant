@@ -1697,3 +1697,59 @@ body {
     font-size: 12px;
   }
 }
+
+/* =============================================================
+   Floating background logo (index.html #bgLogo, bg-logo.js)
+   It sits over the page but is see-through and can't be clicked,
+   so it never blocks buttons or text.
+   ============================================================= */
+.bg-logo {
+  --x: -12vw;
+  --y: 55vh;
+  --size: 1.1;
+  --turn: -14deg;
+  --fade: 0.1;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 360px;
+  z-index: 50;
+  pointer-events: none;
+  opacity: var(--fade);
+  transform: translate(var(--x), var(--y)) rotate(var(--turn)) scale(var(--size));
+  transform-origin: center;
+  transition:
+    transform 1.4s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 1.4s ease;
+}
+
+.bg-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: bg-logo-beat 2.4s ease-in-out infinite;
+}
+
+/* a gentle heartbeat while it floats */
+@keyframes bg-logo-beat {
+  0%, 40%, 100% { transform: scale(1); }
+  10% { transform: scale(1.06); }
+  20% { transform: scale(0.99); }
+  30% { transform: scale(1.04); }
+}
+
+@media (max-width: 640px) {
+  .bg-logo {
+    width: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-logo {
+    transition: opacity 0.4s ease;
+  }
+
+  .bg-logo img {
+    animation: none;
+  }
+}
