@@ -599,22 +599,6 @@ body {
   100% { box-shadow: 0 0 0 8px rgba(226, 80, 63, 0); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hd-board,
-  .hd-board > *,
-  .hd-gauge-fill,
-  .hd-spark polyline,
-  .hd-hbar i,
-  .hd-live::before,
-  .hd-alert-dot {
-    animation: none;
-  }
-
-  .hd-gauge-fill { stroke-dashoffset: calc(100 - var(--pct)); }
-  .hd-spark polyline { stroke-dashoffset: 0; }
-  .hd-hbar i { transform: none; }
-}
-
 @media (max-width: 960px) {
   .hero-visual {
     justify-content: center;
@@ -1744,12 +1728,3 @@ body {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .bg-logo {
-    transition: opacity 0.4s ease;
-  }
-
-  .bg-logo img {
-    animation: none;
-  }
-}

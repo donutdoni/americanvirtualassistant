@@ -91,7 +91,7 @@ form.addEventListener('submit', async function (e) {
 // Hero dashboard: count the numbers up when the page loads
 (function () {
   const numbers = document.querySelectorAll('.hd-board [data-count]');
-  if (!numbers.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!numbers.length) return;
   numbers.forEach(function (el) {
     const target = parseInt(el.dataset.count, 10);
     const start = performance.now() + 400;
