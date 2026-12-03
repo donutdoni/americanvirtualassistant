@@ -4,21 +4,19 @@
    EASY EDITS:
    - Plan prices, names and hours: edit the plan cards in index.html
      (search for "Pricing + Savings Calculator Section").
-   - Slider and small print: change the numbers in SETTINGS below.
+   - In-house wage and small print: change the numbers in SETTINGS below.
    You do not need to touch anything under "How it works".
    ============================================================= */
 
 const SETTINGS = {
-  // In-house wage slider (dollars per hour, including benefits)
-  wageMin: 15,
-  wageMax: 40,
-  wageStart: 22,
+  // What an in-house hire costs per hour (wage + benefits), used for the comparison
+  inHouseHourlyCost: 22,
 
   // Working days in a month, used to estimate the in-house cost
   workDaysPerMonth: 22,
 
-  // Small print under the calculator
-  note: 'In-house estimate uses 22 working days a month. Your real costs may differ.'
+  // Small print under the calculator ({wage} and {days} fill in automatically)
+  note: 'In-house estimate uses ${wage}/hr and {days} working days a month. Your real costs may differ.'
 };
 
 
@@ -31,7 +29,6 @@ const SETTINGS = {
   if (!planList) return; // section not on this page
 
   const cards = Array.from(planList.querySelectorAll('.plan-card'));
-  const wage = el('savingsWage');
   const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
   let current = planList.querySelector('.plan-card.is-active') || cards[0];
   let shownSavings = 0;
@@ -64,22 +61,18 @@ const SETTINGS = {
 
   el('savingsCta').addEventListener('click', () => fillForm(current));
 
-  wage.min = SETTINGS.wageMin;
-  wage.max = SETTINGS.wageMax;
-  wage.value = SETTINGS.wageStart;
-  wage.addEventListener('input', update);
-  el('savingsNote').textContent = SETTINGS.note;
+  el('savingsNote').textContent = SETTINGS.note
+    .replace('{wage}', SETTINGS.inHouseHourlyCost)
+    .replace('{days}', SETTINGS.workDaysPerMonth);
 
   function update() {
     const plan = planInfo(current);
-    const hourly = Number(wage.value);
+    const hourly = SETTINGS.inHouseHourlyCost;
     const inHouse = hourly * plan.hours * SETTINGS.workDaysPerMonth;
     const biggest = Math.max(inHouse, plan.price);
     const savings = Math.max(0, inHouse - plan.price);
 
     el('savingsPlanName').textContent = plan.name;
-    el('savingsWageValue').textContent = money(hourly) + '/hr';
-    wage.style.setProperty('--fill', ((hourly - SETTINGS.wageMin) / (SETTINGS.wageMax - SETTINGS.wageMin)) * 100 + '%');
     el('savingsInHouseBar').style.width = (inHouse / biggest) * 100 + '%';
     el('savingsAvaBar').style.width = (plan.price / biggest) * 100 + '%';
     el('savingsInHouseCost').textContent = money(inHouse);

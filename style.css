@@ -1012,55 +1012,10 @@ body {
   color: var(--accent-blue);
 }
 
-.savings-row {
-  margin-top: 22px;
-}
-
-.savings-label {
-  display: flex;
-  justify-content: space-between;
-  font-size: 14px;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-.savings-label b {
-  color: var(--accent-blue);
-}
-
-/* wage slider */
-.savings-range {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 8px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent-blue) var(--fill, 30%), #e2ecf1 var(--fill, 30%));
-  cursor: pointer;
-}
-
-.savings-range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--white);
-  border: 4px solid var(--accent-blue);
-  box-shadow: 0 2px 8px rgba(17, 53, 68, 0.25);
-}
-
-.savings-range::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--white);
-  border: 4px solid var(--accent-blue);
-}
-
 .savings-compare {
   display: grid;
   gap: 12px;
-  margin-top: 26px;
+  margin-top: 24px;
 }
 
 .savings-bar {
