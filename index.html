@@ -60,70 +60,77 @@
            Hero Dashboard (right side of the hero)
            EASY EDITS: change any label or number right here.
            - Numbers that count up: edit data-count AND the text.
-           - Donut: change --pct (0-100) and the number inside.
-           - Bars: change --h (height, 0%-100%).
+           - Gauge: change --pct (0-100) and the number inside.
+           - Horizontal bars: change --w (0%-100%).
            All numbers are examples and are labeled "Sample".
            ========================================================= -->
       <div class="hero-visual">
-        <div class="hd-board" aria-label="Example AVA workflow dashboard with sample data">
+        <div class="hd-board" aria-label="Example AVA clinic day dashboard with sample data">
 
-          <!-- Workflow steps -->
-          <div class="hd-card hd-steps">
-            <div class="hd-step"><span>1</span>Intake</div>
-            <div class="hd-step"><span>2</span>Eligibility</div>
-            <div class="hd-step"><span>3</span>Referrals</div>
-            <div class="hd-step"><span>4</span>Scheduling</div>
-            <div class="hd-step"><span>5</span>Follow-up</div>
+          <!-- Top bar: who is working -->
+          <div class="hd-topbar">
+            <span class="hd-avatar">AV</span>
+            <div><b>Your AVA assistant</b><small>Clinic day &middot; sample view</small></div>
+            <span class="hd-live">Live</span>
           </div>
 
-          <!-- Today's workload -->
-          <div class="hd-card hd-list-card">
-            <div class="hd-head"><h3>Front office workflow</h3><small>Today</small></div>
-            <ul class="hd-list">
-              <li><i></i>Intake forms<b data-count="32">32</b></li>
-              <li><i class="light"></i>Eligibility checks<b data-count="58">58</b></li>
-              <li><i></i>Referrals<b data-count="21">21</b></li>
-              <li><i class="light"></i>Calls &amp; messages<b data-count="114">114</b></li>
-            </ul>
+          <!-- Patient journey progress track -->
+          <div class="hd-card hd-journey">
+            <div class="hd-head"><h3>Patient journey</h3><small>3 of 5 done</small></div>
+            <div class="hd-track">
+              <span class="done">Intake</span>
+              <span class="done">Insurance</span>
+              <span class="done">Referral</span>
+              <span class="now">Booking</span>
+              <span>Follow-up</span>
+            </div>
           </div>
 
-          <!-- Donut -->
-          <div class="hd-card hd-donut-card">
-            <div class="hd-head"><h3>Tasks on time</h3><small>Sample</small></div>
-            <div class="hd-donut" style="--pct: 94">
-              <svg viewBox="0 0 120 120" aria-hidden="true">
-                <circle class="hd-donut-track" cx="60" cy="60" r="48" />
-                <circle class="hd-donut-fill" cx="60" cy="60" r="48" pathLength="100" />
+          <!-- Big number with sparkline -->
+          <div class="hd-card hd-kpi">
+            <small>Tasks handled today</small>
+            <b data-count="247">247</b>
+            <span class="hd-up">&#9650; 18% vs last week</span>
+            <svg class="hd-spark" viewBox="0 0 200 50" preserveAspectRatio="none" aria-hidden="true">
+              <polyline points="0,42 25,36 50,38 75,26 100,30 125,18 150,22 175,10 200,6" />
+            </svg>
+          </div>
+
+          <!-- Half-circle gauge -->
+          <div class="hd-card hd-gauge-card">
+            <div class="hd-head"><h3>On-time rate</h3><small>Sample</small></div>
+            <div class="hd-gauge" style="--pct: 94">
+              <svg viewBox="0 0 120 66" aria-hidden="true">
+                <path class="hd-gauge-track" d="M10 60 A50 50 0 0 1 110 60" pathLength="100" />
+                <path class="hd-gauge-fill" d="M10 60 A50 50 0 0 1 110 60" pathLength="100" />
               </svg>
-              <div class="hd-donut-text"><b><span data-count="94">94</span>%</b><small>on time</small></div>
+              <div class="hd-gauge-text"><b><span data-count="94">94</span>%</b></div>
             </div>
           </div>
 
-          <!-- Bars -->
-          <div class="hd-card hd-bars-card">
-            <div class="hd-head"><h3>Work by service</h3><small>Week</small></div>
-            <div class="hd-bars">
-              <div class="hd-bar"><span style="--h: 62%"></span><small>Intake</small></div>
-              <div class="hd-bar"><span style="--h: 84%"></span><small>Elig.</small></div>
-              <div class="hd-bar"><span style="--h: 70%"></span><small>Sched.</small></div>
-              <div class="hd-bar"><span style="--h: 100%"></span><small>Calls</small></div>
-            </div>
+          <!-- Horizontal bars -->
+          <div class="hd-card hd-hbars">
+            <div class="hd-head"><h3>Where the time goes</h3><small>This week</small></div>
+            <div class="hd-hbar"><span>Calls</span><i style="--w: 100%"></i></div>
+            <div class="hd-hbar"><span>Insurance</span><i style="--w: 78%"></i></div>
+            <div class="hd-hbar"><span>Scheduling</span><i style="--w: 64%"></i></div>
+            <div class="hd-hbar"><span>Intake</span><i style="--w: 48%"></i></div>
           </div>
 
-          <!-- Handoffs -->
-          <div class="hd-card hd-handoffs">
-            <div class="hd-head"><h3>Patient handoffs</h3><small>Owner view</small></div>
-            <ul class="hd-status">
-              <li>Insurance verified<span class="ok">On track</span></li>
-              <li>Referral sent to specialist<span class="ok">On track</span></li>
-              <li>Reminder calls<span class="soon">Due soon</span></li>
+          <!-- Checklist -->
+          <div class="hd-card hd-checks">
+            <div class="hd-head"><h3>Handed off</h3><small>Owner view</small></div>
+            <ul>
+              <li><span class="hd-tick">&#10003;</span>Insurance verified</li>
+              <li><span class="hd-tick">&#10003;</span>Referral sent</li>
+              <li><span class="hd-clock">&#9711;</span>Reminder calls</li>
             </ul>
           </div>
 
-          <!-- Small highlight cards -->
-          <div class="hd-minis">
-            <div class="hd-card hd-mini"><span class="hd-mini-icon">&#10003;</span><div><small>Eligibility</small><b>Verified before visits</b></div></div>
-            <div class="hd-card hd-mini"><span class="hd-mini-icon">&#9742;</span><div><small>Front desk</small><b>Calls answered</b></div></div>
+          <!-- Red accent alert -->
+          <div class="hd-alert">
+            <span class="hd-alert-dot"></span>
+            <span><b>Needs you:</b> 1 prior authorization is waiting for a signature</span>
           </div>
         </div>
       </div>
