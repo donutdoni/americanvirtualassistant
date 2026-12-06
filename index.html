@@ -76,6 +76,7 @@
               <a class="drop-link" href="#pricing" data-plan="1" data-detail="plan-half"><span class="drop-icon">🕗</span><span><b>Half-Shift Plan</b><small>$650/month &middot; 4 hours a day</small></span></a>
               <a class="drop-link" href="#pricing" data-plan="2" data-detail="plan-off"><span class="drop-icon">🌙</span><span><b>Off-Time Coverage</b><small>$500/month &middot; outside office hours</small></span></a>
               <a class="drop-link" href="#pricing" data-plan="3" data-detail="plan-full"><span class="drop-icon">⭐</span><span><b>Full-Time Plan</b><small>$1,200/month &middot; 8 hours a day</small></span></a>
+              <a class="drop-link" href="#pricing" data-detail="plan-extra"><span class="drop-icon">➕</span><span><b>Extra Hours Add-on</b><small>$600/month &middot; evenings, weekends, busy days</small></span></a>
               <a class="drop-link" href="#included"><span class="drop-icon">✅</span><span><b>What&rsquo;s included</b><small>Everything that comes with every plan</small></span></a>
             </div>
           </li>
@@ -129,6 +130,38 @@
         <p class="hero-footnote">
           <strong>AVA</strong> &nbsp;&middot;&nbsp; Healthcare-focused administrative support &middot; Flexible staffing
         </p>
+
+        <!-- =========================================================
+             Book a free call (hero)
+             Sends the request to your email (see free-call.js)
+             ========================================================= -->
+        <form class="call-card" id="freeCallForm">
+          <div class="call-head">
+            <span class="call-icon">&#128222;</span>
+            <div>
+              <b>Book a free 15-minute call</b>
+              <small>Tell us when to call. No commitment.</small>
+            </div>
+          </div>
+          <div class="call-fields">
+            <input type="text" name="name" placeholder="Your name" required />
+            <input type="tel" name="phone" placeholder="Phone or email" required />
+            <select name="package" aria-label="Package you're interested in">
+              <option value="Not sure yet">Package: not sure yet</option>
+              <option>Off-Time Coverage ($500/mo)</option>
+              <option>Half-Shift Plan ($650/mo)</option>
+              <option>Full-Time Plan ($1,200/mo)</option>
+              <option>Extra Hours Add-on ($600/mo)</option>
+            </select>
+            <select name="time" aria-label="Best time to call">
+              <option>Morning</option>
+              <option>Afternoon</option>
+              <option>Evening</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Book my call</button>
+          </div>
+          <p class="call-status" id="freeCallStatus" aria-live="polite"></p>
+        </form>
       </div>
 
       <!-- =========================================================
@@ -410,6 +443,31 @@
           <p class="savings-note" id="savingsNote"></p>
         </div>
       </div>
+
+      <!-- =========================================================
+           Extra Hours add-on
+           EASY EDITS: change the price, text and 5 benefits right here.
+           The pop-up text lives in details.js under 'plan-extra'.
+           ========================================================= -->
+      <div class="addon-card">
+        <div class="addon-main">
+          <span class="addon-tag">ADD-ON PACKAGE</span>
+          <h3>Extra Hours Coverage</h3>
+          <p>Add more support to any plan for evenings, weekends and your busiest days.</p>
+          <div class="addon-price">$600<span>/month</span></div>
+          <div class="addon-actions">
+            <a href="#contact" class="btn btn-primary" id="addonCta">Add to my plan</a>
+            <a href="#pricing" class="plan-link" data-detail="plan-extra">View details &rarr;</a>
+          </div>
+        </div>
+        <ul class="addon-benefits">
+          <li><span>🌙</span><div><b>Evening &amp; weekend coverage</b><small>Calls, scheduling and patient messages after you close.</small></div></li>
+          <li><span>📈</span><div><b>Overflow help on busy days</b><small>Extra hands for Mondays, flu season and backlogs.</small></div></li>
+          <li><span>🔁</span><div><b>Backup assistant</b><small>Covered when your regular VA is sick or on leave.</small></div></li>
+          <li><span>📊</span><div><b>Monthly activity report</b><small>See exactly what got done with your extra hours.</small></div></li>
+          <li><span>🛡️</span><div><b>HIPAA-trained, BAA signed</b><small>Same privacy standards as your main plan.</small></div></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -616,6 +674,7 @@
   <script src="script.js"></script>
   <script src="savings-calculator.js"></script>
   <script src="nav.js"></script>
+  <script src="free-call.js"></script>
   <script src="bg-logo.js"></script>
   <script src="details.js"></script>
   <script src="courses.js"></script>

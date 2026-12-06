@@ -123,6 +123,16 @@ const DETAILS = {
     priceLabel: 'Plan price', price: '$1,200 / month', cta: 'Discuss this plan', formLabel: 'Full-Time Plan ($1,200/mo)'
   },
 
+  'plan-extra': {
+    icon: '➕', title: 'Extra Hours Coverage', tagline: 'An add-on for evenings, weekends and busy days.',
+    facts: ['Add-on to any plan', 'Backup assistant', 'Monthly report'],
+    overview: 'More support when you need it most, on top of the plan you already have.',
+    listTitle: '5 extra benefits',
+    list: ['Evening and weekend coverage for calls, scheduling and messages', 'Overflow help on your busiest days', 'A backup assistant when your regular VA is away', 'A monthly report of everything done in your extra hours', 'HIPAA-trained staff with a signed BAA'],
+    forTitle: 'Good fit for', forText: 'Practices with after-hours calls, weekend patients or busy seasons.',
+    priceLabel: 'Add-on price', price: '$600 / month', cta: 'Add to my plan', formLabel: 'Extra Hours Add-on ($600/mo)'
+  },
+
   /* ---------- Why AVA ---------- */
   'why-time': {
     icon: '⏱️', title: 'Save valuable time', tagline: 'Hand off the repeatable work.',
